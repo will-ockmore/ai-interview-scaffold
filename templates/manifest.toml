@@ -1,0 +1,33 @@
+# Feature template manifest. `just add <feature>` reads this.
+# Each entry: deps (uv add ...), files (dir under templates/, copied into
+# src/scaffold/ preserving sub-structure), note (what to wire up next).
+
+[fastapi]
+deps = ["fastapi", "uvicorn[standard]"]
+files = "fastapi"
+note = "Create an app (FastAPI(); app.include_router(router)), implement get_service(), and keep logic in scaffold.services — not in handlers."
+
+[persistence]
+deps = ["sqlalchemy"]
+files = "persistence"
+note = "Call init_db() at startup, replace ExampleModel, and inject SessionLocal into services. Only keep this if the problem needs durable state."
+
+[worker]
+deps = []
+files = "worker"
+note = "Replace the print() with real processing, decide consumer count, and wire shutdown into your app lifecycle. NO persistence here by design."
+
+[concurrency]
+deps = []
+files = "concurrency"
+note = "Reference card only — run `python -m scaffold.concurrency_reference`. Copy the pattern you need into core/services; delete the rest."
+
+[cli]
+deps = []
+files = "cli"
+note = "`just run` now works (python -m scaffold.cli). Replace the greeting by delegating to scaffold.core / scaffold.services."
+
+[observability]
+deps = []
+files = "observability"
+note = "Call setup_logging() once at startup and decorate hot paths with @timed. For FastAPI/CLI, do it in the entrypoint."

@@ -1,0 +1,37 @@
+[project]
+name = "scaffold"
+version = "0.1.0"
+description = "Neutral-core interview scaffold for AI-assisted pair coding."
+requires-python = ">=3.14"
+dependencies = []
+
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "scaffold"
+module-root = "src"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=1",
+    "ruff>=0.10",
+]
+
+[tool.ruff]
+src = ["src", "tests"]
+line-length = 100
+# Templates are deliberately-incomplete, intentionally-styled drop-ins: don't
+# lint or format them here. Once `just add` copies one into src/, it IS linted.
+extend-exclude = ["templates"]
+
+[tool.ruff.lint]
+# A pragmatic-but-strict set: pyflakes, pycodestyle, isort, bugbear, pyupgrade, simplify.
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
+asyncio_mode = "auto"
