@@ -10,14 +10,14 @@ bias the AI's context up front.
 ```sh
 uv sync          # create the env + install dev deps (Python 3.14)
 just test        # run the test suite (should be green out of the box)
-just lint        # ruff check
-just fmt         # ruff format
+just check       # format check + lint + typecheck + tests
 ```
 
 ## Neutral core
-The always-on package is deliberately minimal:
+The always-on source tree is deliberately minimal — and there's no umbrella
+package, so you import straight from it (`from core import ...`):
 ```
-src/scaffold/
+src/
   core/      # domain/problem logic — start here
   services/  # orchestration
   models/    # plain dataclasses/value objects (not ORM)
@@ -27,9 +27,14 @@ No web framework, no database, no persistence — until a problem needs it. Time
 controlled via an injectable `Clock` (no time-mocking library); inject the
 `FakeClock` fixture in tests and call `clock.advance(seconds)`.
 
+## Strict tooling harness
+Linting (ruff, with annotations enforced) and typing (mypy `--strict`) are on by
+default to keep AI-assisted code high-quality. `just check` runs format check,
+lint, typecheck, and tests together — make that green before you trust a change.
+
 ## Staged features: `just add <feature>`
 Each feature is a minimal, deliberately-incomplete drop-in. `just add <feature>`
-copies its files into `src/scaffold/`, installs its deps, and prints what to wire
+copies its files into `src/`, installs its deps, and prints what to wire
 up next. Reach for one only when the problem calls for it:
 
 | `just add ...`   | When to reach for it |

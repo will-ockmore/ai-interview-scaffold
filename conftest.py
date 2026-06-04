@@ -44,24 +44,24 @@ def clock() -> FakeClock:
 
 
 # --- Example builder/factory pattern -------------------------------------------------
-# A minimal, dependency-free factory fixture. Swap the dict for your real model
+# A minimal, dependency-free factory. Swap the dict for your real model
 # (dataclass/pydantic) once the problem is scoped; the call-with-overrides shape
 # is the point.
 
 
 @dataclass
-class _ExampleBuilder:
+class RecordBuilder:
     """Builds dict 'records' with sensible defaults and per-call overrides."""
 
     seq: int = 0
-    defaults: dict = field(default_factory=lambda: {"name": "example", "value": 0})
+    defaults: dict[str, object] = field(default_factory=lambda: {"name": "example", "value": 0})
 
-    def build(self, **overrides: object) -> dict:
+    def build(self, **overrides: object) -> dict[str, object]:
         self.seq += 1
         return {"id": self.seq, **self.defaults, **overrides}
 
 
 @pytest.fixture
-def make_record() -> _ExampleBuilder:
+def make_record() -> RecordBuilder:
     """Example factory fixture: `make_record.build(value=5)` -> a fresh record."""
-    return _ExampleBuilder()
+    return RecordBuilder()

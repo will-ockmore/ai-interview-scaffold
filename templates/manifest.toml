@@ -1,11 +1,11 @@
 # Feature template manifest. `just add <feature>` reads this.
 # Each entry: deps (uv add ...), files (dir under templates/, copied into
-# src/scaffold/ preserving sub-structure), note (what to wire up next).
+# src/ preserving sub-structure), note (what to wire up next).
 
 [fastapi]
 deps = ["fastapi", "uvicorn[standard]"]
 files = "fastapi"
-note = "Create an app (FastAPI(); app.include_router(router)), implement get_service(), and keep logic in scaffold.services — not in handlers."
+note = "Create an app (FastAPI(); app.include_router(router)), implement get_service(), and keep logic in services/ — not in handlers."
 
 [persistence]
 deps = ["sqlalchemy"]
@@ -20,12 +20,12 @@ note = "Replace the print() with real processing, decide consumer count, and wir
 [concurrency]
 deps = []
 files = "concurrency"
-note = "Reference card only — run `python -m scaffold.concurrency_reference`. Copy the pattern you need into core/services; delete the rest."
+note = "Reference card only — run `uv run python src/concurrency_reference.py`. Copy the pattern you need into core/services; delete the rest."
 
 [cli]
 deps = []
 files = "cli"
-note = "`just run` now works (python -m scaffold.cli). Replace the greeting by delegating to scaffold.core / scaffold.services."
+note = "`just run` now works (python src/cli.py). Replace the greeting by delegating to core/ and services/."
 
 [observability]
 deps = []

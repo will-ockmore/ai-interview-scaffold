@@ -1,13 +1,13 @@
 """One router with EMPTY handlers. GOTCHA: logic never lives in handlers.
 
 A handler's only jobs: parse/validate input, call a service, shape the response.
-Anything else belongs in scaffold.services / scaffold.core so it stays testable
-without spinning up HTTP.
+Anything else belongs in services/ / core/ so it stays testable without spinning
+up HTTP.
 """
 
 from fastapi import APIRouter, Depends
 
-# from scaffold.services.example import ExampleService  # <- wire your service here
+# from services.example import ExampleService  # <- wire your service here
 
 router = APIRouter(prefix="/items", tags=["items"])
 

@@ -1,4 +1,4 @@
-"""Runnable concurrency reference card. `python -m scaffold.concurrency_reference`.
+"""Runnable concurrency reference card. `python src/concurrency_reference.py`.
 
 ================================ DECISION HEADER ================================
   io-bound + async libs    -> asyncio

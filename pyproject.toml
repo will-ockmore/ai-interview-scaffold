@@ -1,23 +1,21 @@
 [project]
-name = "scaffold"
+name = "interview-scaffold"
 version = "0.1.0"
 description = "Neutral-core interview scaffold for AI-assisted pair coding."
 requires-python = ">=3.14"
 dependencies = []
 
-[build-system]
-requires = ["uv_build>=0.11,<0.12"]
-build-backend = "uv_build"
-
-[tool.uv.build-backend]
-module-name = "scaffold"
-module-root = "src"
+[tool.uv]
+# Blank slate: this is a source tree, not a distributable package. uv manages the
+# env + deps only; tests import straight from src/ (see tool.pytest pythonpath).
+package = false
 
 [dependency-groups]
 dev = [
     "pytest>=8",
     "pytest-asyncio>=1",
     "ruff>=0.10",
+    "mypy>=1.11",
 ]
 
 [tool.ruff]
@@ -28,10 +26,36 @@ line-length = 100
 extend-exclude = ["templates"]
 
 [tool.ruff.lint]
-# A pragmatic-but-strict set: pyflakes, pycodestyle, isort, bugbear, pyupgrade, simplify.
-select = ["E", "F", "I", "B", "UP", "SIM"]
+# Strict-by-default harness. Biased to catching bugs and enforcing annotations.
+select = [
+    "E", "F", "W",   # pyflakes + pycodestyle
+    "I",             # import sorting
+    "N",             # pep8 naming
+    "UP",            # pyupgrade
+    "B",             # bugbear
+    "C4",            # comprehensions
+    "SIM",           # simplify
+    "ANN",           # require type annotations
+    "ASYNC",         # async pitfalls
+    "PT",            # pytest style
+    "PTH",           # prefer pathlib
+    "RUF",           # ruff-specific
+]
+# ANN401: allow `Any` where it's genuinely dynamic (e.g. parsed TOML, *args/**kwargs).
+ignore = ["ANN401"]
 
 [tool.pytest.ini_options]
 addopts = "-ra"
 testpaths = ["tests"]
+pythonpath = ["src"]
 asyncio_mode = "auto"
+
+[tool.mypy]
+# Strict typing harness. New code is type-checked across src, tests, and scripts.
+strict = true
+python_version = "3.14"
+files = ["src", "tests", "scripts", "conftest.py"]
+mypy_path = "src"
+explicit_package_bases = true
+namespace_packages = true
+exclude = ["templates"]

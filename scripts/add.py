@@ -1,8 +1,8 @@
-"""Instantiate a feature template into src/scaffold/.
+"""Instantiate a feature template into src/.
 
 Usage: uv run python scripts/add.py <feature>   (or: just add <feature>)
 
-Reads templates/manifest.toml, copies the feature's files into src/scaffold/
+Reads templates/manifest.toml, copies the feature's files into src/
 (preserving sub-structure), runs `uv add` for its deps, and prints the note.
 Refuses to clobber files that already exist.
 """
@@ -14,14 +14,15 @@ import subprocess
 import sys
 import tomllib
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATES = ROOT / "templates"
 MANIFEST = TEMPLATES / "manifest.toml"
-DEST = ROOT / "src" / "scaffold"
+DEST = ROOT / "src"
 
 
-def load_manifest() -> dict:
+def load_manifest() -> dict[str, Any]:
     with MANIFEST.open("rb") as fh:
         return tomllib.load(fh)
 
