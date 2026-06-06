@@ -21,9 +21,6 @@ dev = [
 [tool.ruff]
 src = ["src", "tests"]
 line-length = 100
-# Templates are deliberately-incomplete, intentionally-styled drop-ins: don't
-# lint or format them here. Once `just add` copies one into src/, it IS linted.
-extend-exclude = ["templates"]
 
 [tool.ruff.lint]
 # Strict-by-default harness. Biased to catching bugs and enforcing annotations.
@@ -51,11 +48,10 @@ pythonpath = ["src"]
 asyncio_mode = "auto"
 
 [tool.mypy]
-# Strict typing harness. New code is type-checked across src, tests, and scripts.
+# Strict typing harness. New code is type-checked across src and tests.
 strict = true
 python_version = "3.14"
-files = ["src", "tests", "scripts", "conftest.py"]
+files = ["src", "tests", "conftest.py"]
 mypy_path = "src"
 explicit_package_bases = true
 namespace_packages = true
-exclude = ["templates"]

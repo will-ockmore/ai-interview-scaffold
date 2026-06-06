@@ -24,10 +24,6 @@ fmt:
 check: lint typecheck test
     uv run ruff format --check .
 
-# Run the CLI entrypoint. Requires `just add cli` first.
+# Run the CLI entrypoint (create src/cli.py first).
 run *ARGS:
     uv run python src/cli.py {{ARGS}}
-
-# Instantiate a feature template into src/ (see scripts/add.py).
-add FEATURE:
-    uv run python scripts/add.py {{FEATURE}}
