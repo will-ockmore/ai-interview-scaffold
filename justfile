@@ -20,6 +20,10 @@ typecheck:
 fmt:
     uv run ruff format .
 
+# Format the codebase with ruff.
+fix: fmt
+    uv run ruff check --fix .
+
 # Run everything CI would: format check, lint, types, tests.
 check: lint typecheck test
     uv run ruff format --check .
